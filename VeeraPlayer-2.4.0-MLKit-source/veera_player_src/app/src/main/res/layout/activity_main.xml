@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <org.videolan.libvlc.util.VLCVideoLayout
+        android:id="@+id/video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <TextView
+        android:id="@+id/subText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="36dp"
+        android:paddingLeft="28dp"
+        android:paddingRight="28dp"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:shadowColor="#000000"
+        android:shadowDx="1"
+        android:shadowDy="1"
+        android:shadowRadius="8" />
+
+    <!-- ================= HOME ================= -->
+    <LinearLayout
+        android:id="@+id/emptyView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:background="@drawable/bg_home"
+        android:orientation="vertical">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="34dp"
+                android:paddingBottom="14dp">
+
+                <!-- header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="12dp">
+                    <ImageView
+                        android:id="@+id/homeLogo"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_launcher" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="12dp"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:letterSpacing="0.12"
+                            android:text="VEERA PLAYER"
+                            android:textColor="@color/sys_text"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed"
+                            android:letterSpacing="0.15"
+                            android:text="தமிழ் SUB EDITION · v2.3.4"
+                            android:textColor="@color/sys_dim"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                    <Button
+                        android:id="@+id/btnHomePick"
+                        style="@style/Pill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📂" />
+                </LinearLayout>
+
+                <!-- hero : continue watching -->
+                <FrameLayout
+                    android:id="@+id/heroCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="210dp"
+                    android:layout_marginLeft="14dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginRight="14dp"
+                    android:background="@drawable/card_hero">
+                    <ImageView
+                        android:id="@+id/heroImg"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="3dp"
+                        android:scaleType="centerCrop" />
+                    <View
+                        android:id="@+id/heroFade"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="3dp"
+                        android:background="@drawable/hero_fade" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:orientation="vertical"
+                        android:paddingLeft="18dp"
+                        android:paddingRight="18dp"
+                        android:paddingBottom="16dp">
+                        <TextView
+                            android:id="@+id/heroTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-condensed"
+                            android:maxLines="2"
+                            android:text="VEERA PLAYER"
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/heroSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="Movie select pannunga"
+                            android:textColor="@color/sys_cyan"
+                            android:textSize="12sp" />
+                        <Button
+                            android:id="@+id/emptyBtn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/chip_active"
+                            android:fontFamily="sans-serif-condensed"
+                            android:letterSpacing="0.1"
+                            android:minHeight="0dp"
+                            android:paddingLeft="18dp"
+                            android:paddingTop="8dp"
+                            android:paddingRight="18dp"
+                            android:paddingBottom="8dp"
+                            android:text="📂  OPEN VIDEO"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                        <ProgressBar
+                            android:id="@+id/heroProg"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:layout_marginTop="12dp"
+                            android:max="1000"
+                            android:progress="0"
+                            android:progressBackgroundTint="#44FFFFFF"
+                            android:progressTint="@color/sys_blue" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- chips -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp">
+                        <TextView
+                            android:id="@+id/chipLocal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/chip_active"
+                            android:fontFamily="sans-serif-condensed"
+                            android:letterSpacing="0.08"
+                            android:paddingLeft="16dp"
+                            android:paddingTop="9dp"
+                            android:paddingRight="16dp"
+                            android:paddingBottom="9dp"
+                            android:text="📂 LOCAL VIDEOS"
+                            android:textColor="@color/sys_text"
+                            android:textSize="13sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="10dp"
+                            android:background="@drawable/chip"
+                            android:fontFamily="sans-serif-condensed"
+                            android:letterSpacing="0.08"
+                            android:paddingLeft="16dp"
+                            android:paddingTop="9dp"
+                            android:paddingRight="16dp"
+                            android:paddingBottom="9dp"
+                            android:text="🕘 RECENT"
+                            android:textColor="@color/sys_cyan"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- recent -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:letterSpacing="0.06"
+                    android:text="RECENTLY PLAYED  ·  long-press = remove"
+                    android:textColor="@color/sys_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/histEmpty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="sans-serif-condensed"
+                    android:text="Innum ethuvum paakkala · 📂 press panni movie select pannunga"
+                    android:textColor="@color/sys_dim"
+                    android:textSize="13sp" />
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
+                    <LinearLayout
+                        android:id="@+id/histRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp" />
+                </HorizontalScrollView>
+
+                <!-- tip card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginRight="14dp"
+                    android:background="@drawable/sys_panel"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:letterSpacing="0.08"
+                        android:text="💡 TAMIL SUB EPPADI"
+                        android:textColor="@color/sys_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-condensed"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Video open pannunga → 💬 SUB → Sub TEXT → Tamil illa AUDIO → Tamil sub. CC button = sub ON/OFF, 🔊 AUDIO = audio track."
+                        android:textColor="@color/sys_dim"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- bottom nav -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:background="@drawable/nav_bar"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/navHome"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:text="🏠\nHome"
+                android:textColor="@color/sys_blue"
+                android:textSize="12sp" />
+            <TextView
+                android:id="@+id/navPlay"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:background="@drawable/fab_play"
+                android:gravity="center"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp" />
+            <TextView
+                android:id="@+id/navFiles"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"
+                android:text="📂\nFiles"
+                android:textColor="@color/sys_dim"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= TOP BAR ================= -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bar_top"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="8dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="8dp">
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-condensed"
+            android:maxLines="1"
+            android:shadowColor="#E5453B"
+            android:shadowRadius="10"
+            android:text="Veera Player"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnHome" style="@style/Pill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="🕘" />
+            <Button android:id="@+id/btnPick" style="@style/Pill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="📂" />
+            <Button android:id="@+id/btnSub" style="@style/Pill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="💬 SUB" android:textSize="12sp" />
+            <Button android:id="@+id/btnAudio" style="@style/Pill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="🔊 AUDIO" android:textSize="12sp" />
+            <Button android:id="@+id/btnRot" style="@style/Pill" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="🔄" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/statusTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:textColor="@color/sys_cyan"
+            android:textSize="11sp" />
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="4dp"
+            android:progressTint="@color/sys_blue"
+            android:progressBackgroundTint="#33FFFFFF"
+            android:max="100"
+            android:progress="0" />
+    </LinearLayout>
+
+    <!-- ================= BOTTOM BAR ================= -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bar_bottom"
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp">
+        <SeekBar
+            android:id="@+id/seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:progressTint="@color/sys_blue"
+            android:thumbTint="@color/sys_cyan" />
+
+        <!-- row 1 : time + transport + video scale + decoder -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/timeTv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:text="0:00 / 0:00"
+                android:textColor="@color/sys_cyan"
+                android:textSize="12sp" />
+            <Button android:id="@+id/btnBack" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏪" />
+            <Button android:id="@+id/btnPlay" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="46dp" android:text="▶" />
+            <Button android:id="@+id/btnFwd" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⏩" />
+            <Button android:id="@+id/btnAspect" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="64dp" android:text="FIT" android:textColor="@color/sys_warn" android:textSize="12sp" />
+            <Button android:id="@+id/btnHw" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚡" />
+        </LinearLayout>
+
+        <!-- row 2 : subtitle tools -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-condensed"
+                android:letterSpacing="0.2"
+                android:text="▌SUB"
+                android:textColor="@color/sys_purple"
+                android:textSize="12sp" />
+            <Button android:id="@+id/btnDub" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🗣 DUB" android:textColor="@color/sys_dim" android:textSize="12sp" />
+            <Button android:id="@+id/btnCC" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CC" android:textColor="@color/sys_warn" />
+            <Button android:id="@+id/btnSmall" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="A−" />
+            <Button android:id="@+id/btnBig" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="A+" />
+            <Button android:id="@+id/btnDm" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="−0.5s" android:textSize="13sp" />
+            <Button android:id="@+id/btnDp" style="@style/Pill" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+0.5s" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ================= GESTURE HUD ================= -->
+    <LinearLayout
+        android:id="@+id/hudBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/sys_panel"
+        android:gravity="center_horizontal"
+        android:minWidth="170dp"
+        android:orientation="vertical"
+        android:paddingLeft="22dp"
+        android:paddingTop="14dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="14dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/hudText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-condensed"
+            android:text="🔆  50%"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+        <ProgressBar
+            android:id="@+id/hudBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="150dp"
+            android:layout_height="5dp"
+            android:layout_marginTop="10dp"
+            android:max="1000"
+            android:progress="500"
+            android:progressBackgroundTint="#44FFFFFF"
+            android:progressTint="@color/sys_blue" />
+    </LinearLayout>
+</FrameLayout>

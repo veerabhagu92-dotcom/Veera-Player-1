@@ -1,0 +1,33 @@
+<resources>
+    <style name="Theme.Veera" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/sys_bg0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorAccent">@color/sys_cyan</item>
+        <item name="alertDialogTheme">@style/SysDialog</item>
+    </style>
+
+    <!-- "System window" popups -->
+    <style name="SysDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/sys_panel</item>
+        <item name="android:textColorPrimary">@color/sys_text</item>
+        <item name="android:textColorSecondary">@color/sys_dim</item>
+        <item name="colorAccent">@color/sys_cyan</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <!-- glowing system buttons -->
+    <style name="Pill" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/btn_sys</item>
+        <item name="android:textColor">@color/sys_text</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>
