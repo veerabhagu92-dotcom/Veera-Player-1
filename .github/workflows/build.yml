@@ -2,44 +2,64 @@
 name: Veera Player APK Build
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Download repository files
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Setup Java 17
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      # 3. Setup Android SDK (v4 fixes old tools issue)
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
+      # 4. Install required Android SDK packages
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          yes | sdkmanager --licenses
+
+      # 5. Setup Gradle 8.9
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract source ZIP
+      # 6. Check and extract source ZIP
+      - name: Extract Veera Player source
         run: |
+          test -f VeeraPlayer-2.4.0-MLKit-source.zip
           unzip -q VeeraPlayer-2.4.0-MLKit-source.zip -d extracted
+          ls extracted/veera_player_src
 
+      # 7. Build Debug APK
       - name: Build APK
-        run: |
-          cd extracted/veera_player_src
-          gradle assembleDebug --no-daemon
+        working-directory: extracted/veera_player_src
+        run: gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      # 8. Upload generated APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: veera-player-apk
           path: extracted/veera_player_src/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
